@@ -36,7 +36,7 @@ export interface SourceReference {
   locator: string | null;
 }
 
-/** Future document record. This preview does not create these from selected files. */
+/** Document record produced by a document service. Selecting a file in the browser does not create one. */
 export interface DocumentReference {
   id: string;
   projectId: string;

@@ -1,10 +1,10 @@
 import type { Project, ProjectDraft, ScenarioNote } from "../domain/types";
 import { isCurrencyCode, isIsoDate } from "../finance/model";
 
-const PROJECT_KEY = "buildhorizon.projects.v1";
-const NOTE_KEY = "buildhorizon.scenario-notes.v1";
-export const PROJECT_EVENT = "buildhorizon-projects";
-export const NOTE_EVENT = "buildhorizon-notes";
+const PROJECT_KEY = "buildcashline.projects.v1";
+const NOTE_KEY = "buildcashline.scenario-notes.v1";
+export const PROJECT_EVENT = "buildcashline-projects";
+export const NOTE_EVENT = "buildcashline-notes";
 export const MAX_LOCAL_PROJECTS = 30;
 
 export function subscribeProjects(onStoreChange: () => void): () => void {
@@ -59,7 +59,7 @@ export function parseNotes(raw: string): ScenarioNote[] {
 
 export function createLocalProject(draft: ProjectDraft, existing: Project[]): Project {
   if (existing.length >= MAX_LOCAL_PROJECTS) {
-    throw new Error(`This browser preview stores up to ${MAX_LOCAL_PROJECTS} projects. Delete one before adding another.`);
+    throw new Error(`This browser can keep ${MAX_LOCAL_PROJECTS} projects. Delete one before adding another.`);
   }
   const now = new Date().toISOString();
   const project: Project = { ...draft, id: crypto.randomUUID(), status: "local_draft", createdAt: now, updatedAt: now };

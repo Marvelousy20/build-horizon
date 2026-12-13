@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
+import { Mark, Wordmark } from "@/components/brand/mark";
 import { primaryNav } from "@/lib/content/site";
 import { ButtonLink } from "@/components/ui/button";
 
@@ -36,12 +37,9 @@ export function SiteHeader() {
   return (
     <header className="border-b border-mist bg-chalk">
       <div className="mx-auto flex max-w-[1320px] items-center justify-between gap-4 px-5 py-3 md:px-8 xl:px-14">
-        <Link href="/" className="flex items-center gap-2 text-petrol" aria-label="BuildHorizon home">
+        <Link href="/" className="flex items-center gap-2 text-petrol" aria-label="Buildcashline home">
           <Mark />
-          <span className="text-[18px] leading-none tracking-tight">
-            <span className="font-medium">Build</span>
-            <span className="font-display text-[20px] italic">Horizon</span>
-          </span>
+          <Wordmark />
         </Link>
         <nav className="hidden items-center gap-6 lg:flex" aria-label="Primary">
           {primaryNav.map((item) => (
@@ -94,11 +92,3 @@ export function SiteHeader() {
   );
 }
 
-function Mark() {
-  return (
-    <svg viewBox="0 0 32 32" className="h-8 w-8" aria-hidden="true">
-      <path d="M4 22h24M4 26h16" fill="none" stroke="currentColor" strokeWidth="1.4" />
-      <path d="M5 6h9v11H5zM16 11h11v6H16z" fill="none" stroke="#9e3a18" strokeWidth="1.4" />
-    </svg>
-  );
-}

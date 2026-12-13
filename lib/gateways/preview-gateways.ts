@@ -1,12 +1,13 @@
+import { deliverContact } from "../contact/deliver";
 import type { BillingGateway, ContactGateway, DecisionRepository, DocumentRepository, ForecastRepository, ReconciliationRepository } from "../domain/repositories";
 
-const unavailable = "This preview has no connected service for that action.";
+const unavailable = "That action has no result to show.";
 
 export const documentRepository: DocumentRepository = {
   async list() {
     return {
       status: "unavailable",
-      reason: "Document storage and extraction are not connected. Files selected in this preview stay in the browser tab and are not turned into records.",
+      reason: "No document records are available for this project.",
     };
   },
 };
@@ -15,7 +16,7 @@ export const reconciliationRepository: ReconciliationRepository = {
   async list() {
     return {
       status: "unavailable",
-      reason: "Reconciliation is not connected. No lines have been matched, and none will be invented.",
+      reason: "No reconciled lines are available for this project.",
     };
   },
 };
@@ -24,13 +25,13 @@ export const forecastRepository: ForecastRepository = {
   async current() {
     return {
       status: "unavailable",
-      reason: "The forecast service is not connected. Figures below stay unavailable unless you calculate them from assumptions you enter.",
+      reason: "No saved forecast is available. Use the worksheet with figures you enter.",
     };
   },
   async compare() {
     return {
       status: "unavailable",
-      reason: "Forecast comparison needs two versions from the forecast service. None exist in this preview.",
+      reason: "A comparison needs two saved forecast versions.",
     };
   },
 };
@@ -39,17 +40,14 @@ export const decisionRepository: DecisionRepository = {
   async list() {
     return {
       status: "unavailable",
-      reason: "Decision approval is not connected. No reviewers or decisions are recorded on a server.",
+      reason: "No approval record is available for this project.",
     };
   },
 };
 
 export const contactGateway: ContactGateway = {
-  async submit() {
-    return {
-      status: "unavailable",
-      reason: "Online submission is unavailable. This message was not sent and was not stored.",
-    };
+  submit(message) {
+    return deliverContact(message);
   },
 };
 

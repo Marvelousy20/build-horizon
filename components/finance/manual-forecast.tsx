@@ -101,10 +101,10 @@ export function ManualForecast({
   return (
     <form onSubmit={calculate} className="min-w-0 bg-paper" noValidate>
       <div className="border-b border-mist px-4 py-4 md:px-5">
-        <p className="eyebrow">Manual illustration</p>
-        <h3 className="mt-2 text-[22px] font-medium leading-tight">Not an AI forecast</h3>
+        <p className="eyebrow">Worksheet</p>
+        <h3 className="mt-2 text-[22px] font-medium leading-tight">Test the arithmetic yourself</h3>
         <p className="mt-2 max-w-[68ch] text-[14px] leading-6 text-steel">
-          This adds the amounts you type. It does not read documents, and a blank field is not zero. {lockCurrency ? `Amounts stay in ${activeCurrency}.` : "Choose one currency. Nothing is converted."}
+          This adds the amounts you type. A blank field stays unknown, and the worksheet does not read documents. {lockCurrency ? `Amounts stay in ${activeCurrency}.` : "Choose one currency. Nothing is converted."}
         </p>
       </div>
       <div className="grid gap-5 px-4 py-4 md:grid-cols-2 md:px-5">

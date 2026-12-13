@@ -1,3 +1,5 @@
+import { SUPPORT_EMAIL } from "@/lib/content/brand";
+
 export const primaryNav = [
   { href: "/how-it-works", label: "How it works" },
   { href: "/features", label: "Features" },
@@ -24,21 +26,18 @@ export const projectNav = [
 export type ProjectSegment = (typeof projectNav)[number]["segment"];
 
 export const imageDisclosure =
-  "Original conceptual photograph made for BuildHorizon. It does not show a client project or a real development.";
-
-export const previewNotice =
-  "Frontend preview. Project names and setup figures can be stored in this browser. Files you select are not uploaded. Do not enter confidential records. Forecasting, extraction, reconciliation and payments are not connected.";
+  "Photograph made for Buildcashline. It shows a structure, not a client project.";
 
 export const faqItems = [
   {
-    question: "Does this website produce an AI forecast today?",
+    question: "What does a Buildcashline review answer?",
     answer:
-      "No. BuildHorizon is intended to use AI to help extract records, reconcile them and prepare a cost-to-complete forecast. None of that runs in this frontend. The calculators here are manual: they use only the assumptions you type, and they say when an amount is unknown.",
+      "How much funding the remaining work still requires, when cash may run short, and how additional funding, a supplier deferral or an eligible scope deferral would change cost, cash and the completion date as separate measures.",
   },
   {
-    question: "What records would a project review need?",
+    question: "What records does a project review use?",
     answer:
-      "An approved budget or bill of quantities, purchase orders, invoices, payment records, progress reports and funding records. Quantity surveyors, project managers and accountants are expected to confirm the inputs. Payments alone are not treated as physical progress.",
+      "An approved budget or bill of quantities, purchase orders, invoices, payment records, progress reports and funding records. Quantity surveyors, project managers and accountants confirm the inputs. Payments alone are not treated as physical progress.",
   },
   {
     question: "Why is a funding shortfall different from a cost overrun?",
@@ -48,16 +47,16 @@ export const faqItems = [
   {
     question: "What happens to information I enter?",
     answer:
-      "Project setup and scenario notes are saved in local storage on this device if you choose to create them. Selected files stay in the browser tab and are discarded when you leave or refresh. Nothing is uploaded, and the contact form cannot send a message.",
+      `Project names, setup figures and scenario notes you save stay in this browser. Files you select are listed on the page and are not transmitted. A contact message is delivered to ${SUPPORT_EMAIL} only when a delivery service accepts it, or when you send the email your mail application prepares.`,
   },
   {
-    question: "Can the calculator approve a recovery action?",
+    question: "Can a scenario approve a recovery action?",
     answer:
-      "No. Additional funding, supplier deferral and eligible scope deferral can be compared from figures you enter. The comparison does not decide whether a deferral is possible, safe or lawful. It will not tell you to defer safety-critical or legally required work.",
+      "No. Additional funding, supplier deferral and eligible scope deferral are compared from figures you enter. The comparison does not decide whether a deferral is possible, safe or lawful, and it is not a reason to defer safety-critical or legally required work.",
   },
   {
-    question: "How will pricing work?",
+    question: "How is an engagement priced?",
     answer:
-      "The intended model is a fixed fee for a first project review, then a monthly subscription for each active project covering updated forecasts, alerts and scenario comparisons. Prices have not been approved, and there is no checkout.",
+      `A first project review is a fixed fee. Monitoring an active project is a monthly subscription covering updated forecasts, shortfall alerts and further scenario comparisons. Fees are quoted for the project. Write to ${SUPPORT_EMAIL}. The website does not take card payments.`,
   },
 ] as const;

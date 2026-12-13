@@ -21,7 +21,7 @@ export function ReconciliationScreenBody() {
     <div>
       <ScreenHeader
         title="Reconciliation"
-        lede="This desk is ready for budget lines and the orders, invoices, payments and progress evidence related to them. No records have been matched, because extraction is not connected."
+        lede="Budget lines sit beside the orders, invoices, payments and progress evidence that belong to them."
       />
       <div role="tablist" aria-label="Record filter" className="flex flex-wrap gap-2">
         {filters.map((item) => (
@@ -49,30 +49,20 @@ export function ReconciliationScreenBody() {
             <tbody>
               <tr>
                 <td colSpan={6}>
-                  No {filter === "all" ? "" : `${active.toLowerCase()} `}records are available. This preview does not extract or match documents, so every filter is empty.
+                  No {filter === "all" ? "" : `${active.toLowerCase()} `}lines are listed for this project.
                 </td>
               </tr>
             </tbody>
           </table>
         </div>
         <aside className="border border-mist bg-paper p-4">
-          <h2 className="text-[18px] font-medium">Line detail</h2>
-          <p className="mt-2 text-[14px] leading-6">Select a record to review its source evidence. No line can be selected until records exist.</p>
-          <div className="mt-4 grid gap-2">
-            {["Confirm line", "Correct amount", "Reject match", "Add reviewer note"].map((label) => (
-              <button key={label} type="button" disabled aria-describedby="review-unavailable" className="min-h-11 border border-mist px-3 text-left text-[14px] text-steel">
-                {label}
-              </button>
-            ))}
-          </div>
-          <p id="review-unavailable" className="mt-3 text-[13px] leading-5 text-steel">
-            Confirmation, correction, rejection and notes stay unavailable until a review service can preserve the original and the audit of the change.
-          </p>
+          <h2 className="text-[18px] font-medium">What a reviewed line holds</h2>
+          <p className="mt-2 text-[14px] leading-6">The budget item, the related order, invoice, payment and progress note, and whether those sources agree. A correction keeps the original reading beside it.</p>
         </aside>
       </div>
       <section className="mt-6 border-t border-mist pt-4">
         <h2 className="text-[18px] font-medium">Review rules</h2>
-        <p className="mt-2 max-w-3xl text-[14px] leading-6 text-steel">These are the distinctions the desk is built to enforce. They are not findings about a project.</p>
+        <p className="mt-2 max-w-3xl text-[14px] leading-6 text-steel">These distinctions keep one piece of work from being counted more than once.</p>
         <dl className="mt-3 border-t border-mist">
           {[
             ["Commitment", "An obligation that has not yet been paid. It is not added again when the invoice or the payment arrives."],

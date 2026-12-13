@@ -8,7 +8,7 @@ import { ScenarioWorkbench } from "@/components/finance/scenario-workbench";
 import { Button } from "@/components/ui/button";
 import { DecisionsScreenBody } from "@/components/workspace/decisions-screen";
 import { DocumentsScreenBody } from "@/components/workspace/documents-screen";
-import { MetricStrip, ProjectGate, ScreenHeader, serviceMetrics, setupMetrics } from "@/components/workspace/project-gate";
+import { MetricStrip, ProjectGate, ScreenHeader, setupMetrics } from "@/components/workspace/project-gate";
 import { ProjectForm } from "@/components/workspace/project-form";
 import { useProjects } from "@/components/workspace/project-context";
 import { ReconciliationScreenBody } from "@/components/workspace/reconciliation-screen";
@@ -17,14 +17,14 @@ import { formatIsoDate, formatMinor } from "@/lib/finance/model";
 
 export function ProjectList() {
   const { ready, projects } = useProjects();
-  if (!ready) return <p>Checking projects stored in this browser.</p>;
+  if (!ready) return <p>Loading projects.</p>;
   return (
     <div>
-      <ScreenHeader title="Projects" lede="No sample project is loaded. A project you create stores its name and setup figures in this browser only." />
+      <ScreenHeader title="Projects" lede="Each project keeps the name, currency and figures you enter with it in this browser." />
       {projects.length === 0 ? (
         <div className="max-w-xl border-t border-mist pt-4">
-          <p className="text-[16px] leading-7">No projects are stored in this browser.</p>
-          <p className="mt-2 text-[15px] leading-6 text-steel">Next: create a project if you want to walk through the decision desk. Leave unknown money blank. Do not enter confidential records.</p>
+          <p className="text-[16px] leading-7">No projects yet.</p>
+          <p className="mt-2 text-[15px] leading-6 text-steel">Create one when you know the name. Leave an amount blank until it is settled.</p>
           <div className="mt-4">
             <Link href="/app/projects/new" className="inline-flex min-h-11 items-center border border-petrol px-4 text-[15px]">Create a project</Link>
           </div>
@@ -37,7 +37,6 @@ export function ProjectList() {
                 <h2 className="text-[20px] leading-tight">
                   <Link href={`/app/projects/${project.id}/overview`} className="underline decoration-mist underline-offset-4">{project.name}</Link>
                 </h2>
-                <p className="mt-1 text-[13px] text-steel">Local draft</p>
               </div>
               <p className="text-[14px]">{project.location ?? "Location not entered"}</p>
               <p className="text-[14px]">{project.reportingDate ? formatIsoDate(project.reportingDate) : "Reporting date not entered"}</p>
@@ -67,10 +66,8 @@ export function ForecastScreen({ params }: { params: Promise<{ id: string }> }) 
     <ProjectGate params={params}>
       {(project) => (
         <div>
-          <ScreenHeader title="Forecast" lede="Service figures stay unavailable. The illustration below uses only assumptions you enter, in the project currency, and it is not an AI forecast." />
-          <h2 className="mb-2 text-[15px] font-medium">Forecast position</h2>
-          <MetricStrip items={serviceMetrics(asOf(project))} />
-          <div className="mt-5 border border-mist">
+          <ScreenHeader title="Forecast" lede={`Test remaining cost and monthly cash in ${project.currency}. A blank amount stays unknown, and the worksheet does not read project documents.`} />
+          <div className="border border-mist">
             <ManualForecast idPrefix={`forecast-${project.id}`} currency={project.currency} lockCurrency />
           </div>
         </div>
@@ -104,12 +101,12 @@ function OverviewBody({ project }: { project: Project }) {
   const missingMoney = project.approvedBudgetMinor === null && project.availableFundingMinor === null;
   return (
     <div>
-      <p className="eyebrow">Local draft</p>
+      <p className="eyebrow">{project.currency}</p>
       <h1 className="mt-2 text-[32px] font-medium leading-none tracking-tight">{project.name}</h1>
       <p className="mt-3 max-w-3xl border-l-2 border-ember pl-3 text-[16px] leading-7">
         {missingMoney
-          ? "Next: add the approved budget or available funding in Settings if you know them. Leave a figure blank when you do not. Forecast can then be used only as a manual illustration."
-          : "Next: use Documents to select local files, or Forecast for a manual cash illustration. Reconciliation and the forecast service are not connected."}
+          ? "Add the approved budget or available funding in Settings when you know them. Leave a figure blank when you do not."
+          : "Use Forecast to test remaining cost and monthly cash, and Scenarios to compare funding, a payment deferral or a scope deferral."}
       </p>
       <dl className="mt-5 grid gap-3 border-y border-mist py-4 sm:grid-cols-2 lg:grid-cols-4">
         <Fact term="Location" value={project.location ?? "Not entered"} />
@@ -119,8 +116,6 @@ function OverviewBody({ project }: { project: Project }) {
       </dl>
       <h2 className="mb-2 mt-6 text-[15px] font-medium">Project setup figures</h2>
       <MetricStrip items={setupMetrics(project)} />
-      <h2 className="mb-2 mt-6 text-[15px] font-medium">Forecast position</h2>
-      <MetricStrip items={serviceMetrics(asOf(project))} />
     </div>
   );
 }
@@ -181,8 +176,4 @@ function DeleteDialog({ name, onConfirm, onCancel }: { name: string; onConfirm: 
       </div>
     </dialog>
   );
-}
-
-function asOf(project: Project): string {
-  return project.reportingDate ? formatIsoDate(project.reportingDate) ?? "Not available" : "No reporting date entered";
 }

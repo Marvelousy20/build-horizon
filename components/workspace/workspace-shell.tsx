@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Suspense, useEffect, useRef, useState, type ReactNode } from "react";
-import { previewNotice, projectNav } from "@/lib/content/site";
+import { Mark, Wordmark } from "@/components/brand/mark";
+import { projectNav } from "@/lib/content/site";
 import { ProjectProvider, useProjects } from "@/components/workspace/project-context";
 
 export function WorkspaceShell({ children }: { children: ReactNode }) {
@@ -27,7 +28,6 @@ export function WorkspaceShell({ children }: { children: ReactNode }) {
               </Suspense>
             </div>
           ) : null}
-          <p className="border-b border-mist px-4 py-2 text-[13px] leading-5 text-steel">{previewNotice}</p>
           <div id="content" className="min-w-0 px-4 py-4 md:px-6 md:py-5">
             {children}
           </div>
@@ -66,9 +66,9 @@ function WorkspaceNav({ mobile = false, onClose }: { mobile?: boolean; onClose?:
   return (
     <div className="flex h-full flex-col">
       <div className="flex items-center justify-between border-b border-mist px-4 py-3">
-        <Link href="/" className="text-[15px] tracking-tight" onClick={onClose}>
-          <span className="font-medium">Build</span>
-          <span className="font-display italic">Horizon</span>
+        <Link href="/" className="flex items-center gap-2 text-[15px] text-petrol" aria-label="Buildcashline home" onClick={onClose}>
+          <Mark className="h-6 w-6" />
+          <Wordmark className="text-[15px] leading-none" />
         </Link>
         {mobile ? (
           <button ref={closeButton} type="button" className="min-h-11 px-2 text-[14px]" onClick={onClose}>
@@ -76,7 +76,6 @@ function WorkspaceNav({ mobile = false, onClose }: { mobile?: boolean; onClose?:
           </button>
         ) : null}
       </div>
-      <p className="px-4 pt-3 text-[12px] uppercase tracking-[0.14em] text-steel">Frontend preview</p>
       <label className="block px-4 py-3">
         <span className="text-[13px] font-medium">Project</span>
         <select
@@ -87,7 +86,7 @@ function WorkspaceNav({ mobile = false, onClose }: { mobile?: boolean; onClose?:
             if (event.target.value) router.push(`/app/projects/${event.target.value}/${segment}`);
           }}
         >
-          <option value="">{ready ? (projects.length === 0 ? "No projects stored" : "Select a project") : "Checking this browser"}</option>
+          <option value="">{ready ? (projects.length === 0 ? "No projects yet" : "Select a project") : "Loading"}</option>
           {projects.map((project) => (
             <option key={project.id} value={project.id}>
               {project.name}

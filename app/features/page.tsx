@@ -8,7 +8,7 @@ const features = [
   {
     eyebrow: "Reconciliation",
     title: "Source-linked, not a second ledger.",
-    body: "Each future figure is meant to point back to a document, a version and a page, sheet or row. A reviewer can confirm or correct it without losing the original. This preview does not extract those links.",
+    body: "Each figure points back to a document, a version and a page, sheet or row. A reviewer can confirm or correct it without losing the original.",
     visual: <RuleList items={[["Matched", "The sources agree and a reviewer can confirm them."], ["Unmatched", "A line has no counterpart yet."], ["Conflicting", "Two sources disagree."], ["Missing", "Evidence the review expected is absent."]]} />,
   },
   {
@@ -32,8 +32,8 @@ const features = [
   {
     eyebrow: "Forecast changes",
     title: "A movement should name the driver.",
-    body: "When two saved forecast versions exist, the change between them should be attributable: a new commitment, a scope change, a funding receipt, a correction. This preview has no saved versions, so it will not explain a movement that did not happen.",
-    visual: <RuleList items={[["Version A", "No forecast is stored."], ["Version B", "No later forecast is stored."], ["Drivers", "Not available until both versions exist."]]} />,
+    body: "The movement between two forecast versions is attributed to a cause: a new commitment, a scope change, a funding receipt or a correction.",
+    visual: <RuleList items={[["New commitment", "A contract that was not in the earlier version."], ["Scope change", "Work added or removed, with the cost effect entered."], ["Funding receipt", "Cash in, kept apart from construction cost."], ["Correction", "A reviewed change to an earlier reading."]]} />,
   },
   {
     eyebrow: "Recovery",
@@ -49,7 +49,7 @@ export default function FeaturesPage() {
       <PageIntro
         eyebrow="Capabilities"
         title="The measures a funding decision actually needs."
-        lede="These are the capabilities the product is being built to provide. Where a service is not connected, the workspace says so instead of filling the gap with a sample."
+        lede="Remaining cost, cash timing and recovery options, kept as separate measures so a funding decision can see which one moved."
       />
       {features.map((feature, index) => (
         <section key={feature.title} className="border-b border-mist">

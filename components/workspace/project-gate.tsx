@@ -9,13 +9,13 @@ import { formatIsoDate, formatMinor } from "@/lib/finance/model";
 export function ProjectGate({ params, children }: { params: Promise<{ id: string }>; children: (project: Project) => ReactNode }) {
   const { id } = use(params);
   const store = useProjects();
-  if (!store.ready) return <p>Checking projects stored in this browser.</p>;
+  if (!store.ready) return <p>Loading projects.</p>;
   const project = store.projects.find((item) => item.id === id);
   if (!project) {
     return (
       <div className="max-w-xl">
-        <h1 className="text-[32px] font-medium leading-none">Project not stored here</h1>
-        <p className="mt-3 text-[15px] leading-6">No project with this address is stored in this browser. Creating one does not recover a server record, because none exists.</p>
+        <h1 className="text-[32px] font-medium leading-none">This project is not in this browser</h1>
+        <p className="mt-3 text-[15px] leading-6">The address does not match a project saved on this device.</p>
         <div className="mt-4 flex flex-wrap gap-4">
           <Link href="/app" className="underline decoration-mist underline-offset-4">All projects</Link>
           <Link href="/app/projects/new" className="underline decoration-mist underline-offset-4">New project</Link>
@@ -63,21 +63,6 @@ export function setupMetrics(project: Project): MetricItem[] {
     moneyMetric("Approved budget", project.approvedBudgetMinor, project.currency, "Entered in project setup on this device.", asOf, "No approved budget was entered."),
     moneyMetric("Available funding", project.availableFundingMinor, project.currency, "Entered in project setup on this device. Not a forecast of receipts.", asOf, "No available funding figure was entered."),
   ];
-}
-
-export function serviceMetrics(asOf: string): MetricItem[] {
-  const reason = "Not available";
-  const basis = "The forecast service is not connected, so this figure has no source.";
-  return [
-    "Paid to date",
-    "Unpaid commitments",
-    "Uncommitted work",
-    "Contingency",
-    "Estimated final cost",
-    "Cost variance",
-    "Remaining cash requirement",
-    "Projected funding gap",
-  ].map((label) => ({ label, value: reason, basis, asOf }));
 }
 
 function moneyMetric(label: string, minor: number | null, currency: Project["currency"], basis: string, asOf: string, missing: string): MetricItem {

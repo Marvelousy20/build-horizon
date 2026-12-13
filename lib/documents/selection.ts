@@ -36,7 +36,7 @@ export function validateLocalFile(file: { name: string; size: number }): { ok: t
     return { ok: false, message: `${name} was not added because its size could not be read.` };
   }
   if (file.size > MAX_LOCAL_FILE_BYTES) {
-    return { ok: false, message: `${name} was not added. This preview accepts files up to 20 MB.` };
+    return { ok: false, message: `${name} was not added. Use a file of 20 MB or less.` };
   }
   return { ok: true };
 }

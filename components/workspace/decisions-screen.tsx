@@ -28,9 +28,9 @@ export function DecisionsScreenBody({ projectId }: { projectId: string }) {
   }
 
   return (
-    <div className="grid gap-8 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+    <div className="max-w-3xl">
       <section>
-        <ScreenHeader title="Decisions" lede="Scenario notes stay in this browser and can be removed. Decision approval, reviewer roles and version snapshots are not connected." />
+        <ScreenHeader title="Decisions" lede="Keep the reasoning next to the scenario you are comparing. Notes stay in this browser with the project and can be removed." />
         <form onSubmit={onSubmit} noValidate>
           <TextAreaField
             id="scenario-note"
@@ -44,7 +44,7 @@ export function DecisionsScreenBody({ projectId }: { projectId: string }) {
             <Button type="submit">Add note</Button>
           </div>
         </form>
-        {!notes.ready ? <p className="mt-4 text-[14px]">Checking notes stored in this browser.</p> : null}
+        {!notes.ready ? <p className="mt-4 text-[14px]">Loading notes.</p> : null}
         {notes.ready && notes.notes.length === 0 ? <p className="mt-4 text-[15px] leading-6">No scenario notes are stored for this project.</p> : null}
         <ul className="mt-4 border-t border-mist">
           {notes.notes.map((note) => (
@@ -57,24 +57,6 @@ export function DecisionsScreenBody({ projectId }: { projectId: string }) {
             </li>
           ))}
         </ul>
-      </section>
-      <section className="border border-mist bg-paper p-4">
-        <h2 className="text-[18px] font-medium">Decision record</h2>
-        <p id="decision-unavailable" className="mt-2 text-[14px] leading-6 text-steel">
-          A future record would hold the rationale, the source evidence, the reviewer role, the approval and the forecast version it refers to. None of that can be saved here. There is no activity feed and no collaborator list.
-        </p>
-        <fieldset disabled className="mt-4 grid gap-3" aria-describedby="decision-unavailable">
-          <label className="text-[13px]">Reviewer role
-            <select className="rule-input" defaultValue=""><option value="">Unavailable</option></select>
-          </label>
-          <label className="text-[13px]">Rationale
-            <textarea className="rule-input" defaultValue="" />
-          </label>
-          <label className="text-[13px]">Evidence reference
-            <input className="rule-input" defaultValue="" />
-          </label>
-          <button type="button" className="min-h-11 border border-mist px-3 text-left text-[14px] text-steel">Record approval</button>
-        </fieldset>
       </section>
     </div>
   );

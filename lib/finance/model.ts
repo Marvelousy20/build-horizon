@@ -141,7 +141,7 @@ export interface ScenarioResult {
   completion: CompletionResult;
 }
 
-const TOO_LARGE = "Enter a smaller amount. This preview only calculates figures that fit in a safe integer.";
+const TOO_LARGE = "Enter a smaller amount. Use a figure that fits in a safe integer.";
 const INVALID_AMOUNT = "Enter a nonnegative amount with up to two decimal places.";
 const INVALID_SIGNED = "Enter an amount with up to two decimal places. Use a leading minus for a reduction.";
 

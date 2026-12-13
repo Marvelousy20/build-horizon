@@ -64,7 +64,7 @@ export function ProjectForm({ project }: { project?: Project }) {
       </div>
       {currencyChanged && project ? (
         <p className="mt-4 text-[14px] leading-6 text-rust">
-          Currency was changed. The amounts above keep the same numbers and will be labelled in {values.currency}. This preview does not convert from {project.currency}.
+          Currency was changed. The amounts above keep the same numbers and will be labelled in {values.currency}. They are not converted from {project.currency}.
         </p>
       ) : null}
       <div className="mt-5 flex flex-wrap gap-3">

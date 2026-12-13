@@ -55,8 +55,13 @@ export interface ContactMessage {
   message: string;
 }
 
+export type ContactSubmission =
+  | { status: "accepted" }
+  | { status: "email"; href: string }
+  | { status: "error"; reason: string };
+
 export interface ContactGateway {
-  submit(message: ContactMessage): Promise<{ status: "unavailable"; reason: string }>;
+  submit(message: ContactMessage): Promise<ContactSubmission>;
 }
 
 export interface BillingGateway {

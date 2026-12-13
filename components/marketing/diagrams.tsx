@@ -27,7 +27,7 @@ export function EvidenceDiagram() {
         </ol>
       </div>
       <p className="mt-4 max-w-[58ch] text-[13px] leading-5 text-steel">
-        The diagram shows the intended path. It does not contain extracted amounts. Payments are not used as a substitute for progress.
+        The path from records to a forecast. Payments are not used as a substitute for progress.
       </p>
     </figure>
   );
@@ -35,7 +35,7 @@ export function EvidenceDiagram() {
 
 export function TraceabilityDiagram() {
   const steps = [
-    ["Source", "A budget line, order, invoice, payment or progress note, with a page, sheet or row when the service can point to it."],
+    ["Source", "A budget line, order, invoice, payment or progress note, with its page, sheet or row."],
     ["Review", "A person confirms, corrects or rejects the reading. The original stays available beside the correction."],
     ["Figure", "Remaining cost, cash or the funding gap, each with an as-of date and the basis used."],
   ];

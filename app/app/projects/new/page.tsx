@@ -9,7 +9,7 @@ export default function NewProjectPage() {
     <div>
       <ScreenHeader
         title="New project"
-        lede="Save a name and the setup figures you already know. Unknown money stays blank. This is stored in the browser, not uploaded."
+        lede="Save the name and the figures you already know. Leave an amount blank until it is settled. The project stays in this browser."
       />
       <ProjectForm />
     </div>

@@ -10,9 +10,10 @@ import { ButtonLink } from "@/components/ui/button";
 import { imageDisclosure } from "@/lib/content/site";
 
 export const metadata: Metadata = {
-  title: "Know what it will take to finish",
+  title: { absolute: "Know what it will take to finish — Buildcashline" },
   description:
     "Bring your construction budgets, invoices, payments and progress records together to understand your remaining funding needs, anticipate cash shortfalls and compare recovery options.",
+  alternates: { canonical: "/" },
 };
 
 const questions = [
@@ -36,9 +37,6 @@ export default function HomePage() {
               <ButtonLink href="/app">Explore the workspace</ButtonLink>
               <ButtonLink href="/how-it-works" variant="outline">How it works</ButtonLink>
             </div>
-            <p className="mt-5 max-w-[42ch] text-[13px] leading-5 text-steel">
-              AI extraction, reconciliation and forecasting are planned. They do not run on this website.
-            </p>
           </div>
           <div className="relative border-t border-mist lg:col-span-7 lg:min-h-[560px] lg:border-t-0 lg:border-l">
             <div className="relative h-[300px] lg:absolute lg:inset-0 lg:h-full">
@@ -82,9 +80,8 @@ export default function HomePage() {
             <p className="eyebrow">Evidence</p>
             <h2 className="section-title mt-3">Records arrive apart. The decision needs them together.</h2>
             <p className="mt-4 text-[16px] leading-7">
-              A budget, an order, an invoice, a payment and a progress report can describe the same piece of work. Adding them together double-counts it. The intended reconciliation keeps those roles distinct and leaves a source for every figure.
+              A budget, an order, an invoice, a payment and a progress report can describe the same piece of work. Adding them together double-counts it. Reconciliation keeps those roles distinct and leaves a source for every figure.
             </p>
-            <p className="mt-3 text-[15px] leading-6 text-steel">This page does not show extracted lines. There is no sample project behind the diagram.</p>
           </div>
           <div className="border-t border-mist lg:col-span-7 lg:border-t-0 lg:border-l">
             <EvidenceDiagram />
@@ -128,7 +125,7 @@ export default function HomePage() {
           <p className="eyebrow">Traceability</p>
           <h2 className="section-title mt-3 max-w-[16ch]">Every figure should be able to show its source.</h2>
           <p className="mt-4 max-w-[68ch] text-[16px] leading-7">
-            When the review service exists, a user will be able to open the document location behind a number and confirm or correct it. Until then, source drilldown is unavailable, and this preview will not invent an invoice to stand in for one.
+            A reviewed figure names its document, its version and the page, sheet or row it came from. A person can confirm or correct the reading, and the original stays beside the correction.
           </p>
         </div>
         <TraceabilityDiagram />
@@ -138,12 +135,12 @@ export default function HomePage() {
         <div className="mx-auto max-w-[1320px] px-5 py-8 md:px-8 lg:py-10 xl:px-14">
           <p className="eyebrow">Commercial model</p>
           <h2 className="section-title mt-3">A first review, then an active project.</h2>
-          <p className="mt-3 max-w-[68ch] text-[15px] leading-6 text-steel">Prices have not been approved. There is no checkout.</p>
+          <p className="mt-3 max-w-[68ch] text-[15px] leading-6 text-steel">Fees are quoted for the project. Engagements are arranged by email.</p>
         </div>
         <div className="border-t border-mist">
           {[
             ["01", "Initial project review", "A fixed fee for one project: assemble the records, reconcile them with the people who know the job, and set out remaining cost, cash runway and recovery options."],
-            ["02", "Monthly active-project monitoring", "A subscription for each project that remains active, intended to cover updated forecasts, shortfall alerts and further scenario comparisons."],
+            ["02", "Monthly active-project monitoring", "A subscription for each project that remains active, covering updated forecasts, shortfall alerts and further scenario comparisons."],
           ].map(([number, title, body]) => (
             <div key={number} className="border-b border-mist">
               <div className="mx-auto grid max-w-[1320px] gap-3 px-5 py-6 md:grid-cols-[8rem_1fr] md:px-8 xl:px-14">
@@ -169,7 +166,7 @@ export default function HomePage() {
       <section>
         <div className="mx-auto max-w-[1320px] px-5 py-8 md:px-8 lg:py-10 xl:px-14">
           <p className="eyebrow">Questions</p>
-          <h2 className="section-title mt-3">What this preview will and will not do</h2>
+          <h2 className="section-title mt-3">Questions before a review</h2>
           <FaqList />
         </div>
       </section>

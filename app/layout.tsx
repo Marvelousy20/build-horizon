@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Mono, IBM_Plex_Sans, Newsreader } from "next/font/google";
+import { BRAND_NAME, BRAND_URL, brandDescription } from "@/lib/content/brand";
 import "./globals.css";
 
 const sans = IBM_Plex_Sans({
@@ -25,12 +26,32 @@ const display = Newsreader({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(BRAND_URL),
   title: {
-    default: "BuildHorizon",
-    template: "%s — BuildHorizon",
+    default: BRAND_NAME,
+    template: `%s — ${BRAND_NAME}`,
   },
-  description:
-    "Know what it will take to finish. Bring construction budgets, invoices, payments and progress records together to understand remaining funding needs, anticipate cash shortfalls and compare recovery options.",
+  description: brandDescription,
+  applicationName: BRAND_NAME,
+  openGraph: {
+    type: "website",
+    url: BRAND_URL,
+    siteName: BRAND_NAME,
+    title: BRAND_NAME,
+    description: brandDescription,
+  },
+  twitter: {
+    card: "summary",
+    title: BRAND_NAME,
+    description: brandDescription,
+  },
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "32x32" },
+      { url: "/icon.svg", type: "image/svg+xml" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
