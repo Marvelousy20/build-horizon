@@ -1,4 +1,4 @@
-export const BRAND_NAME = "Buildcashline";
+export const BRAND_NAME = "BuildCashline";
 export const BRAND_DOMAIN = "buildcashline.com";
 export const BRAND_URL = "https://buildcashline.com";
 export const SUPPORT_EMAIL = "help@buildcashline.com";

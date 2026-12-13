@@ -1,6 +1,6 @@
-# Buildcashline
+# BuildCashline
 
-Buildcashline helps a property developer see what it will still cost to finish, when cash may run short, and how a recovery action would change cost, cash and the completion date separately.
+BuildCashline helps a property developer see what it will still cost to finish, when cash may run short, and how a recovery action would change cost, cash and the completion date separately.
 
 The public site is [buildcashline.com](https://buildcashline.com). Messages go to help@buildcashline.com.
 

@@ -26,11 +26,11 @@ export const projectNav = [
 export type ProjectSegment = (typeof projectNav)[number]["segment"];
 
 export const imageDisclosure =
-  "Photograph made for Buildcashline. It shows a structure, not a client project.";
+  "Photograph made for BuildCashline. It shows a structure, not a client project.";
 
 export const faqItems = [
   {
-    question: "What does a Buildcashline review answer?",
+    question: "What does a BuildCashline review answer?",
     answer:
       "How much funding the remaining work still requires, when cash may run short, and how additional funding, a supplier deferral or an eligible scope deferral would change cost, cash and the completion date as separate measures.",
   },

@@ -37,7 +37,7 @@ export function SiteHeader() {
   return (
     <header className="border-b border-mist bg-chalk">
       <div className="mx-auto flex max-w-[1320px] items-center justify-between gap-4 px-5 py-3 md:px-8 xl:px-14">
-        <Link href="/" className="flex items-center gap-2 text-petrol" aria-label="Buildcashline home">
+        <Link href="/" className="flex items-center gap-2 text-petrol" aria-label="BuildCashline home">
           <Mark />
           <Wordmark />
         </Link>

@@ -1,4 +1,4 @@
-# Buildcashline — Architectural financial editorial design brief
+# BuildCashline — Architectural financial editorial design brief
 
 ## Creative mandate
 Design a modern construction financial intelligence website, not a recycled SaaS template. Think institutional financial research report meets contemporary architecture publication. The interface should communicate precision, capital discipline and confidence without implying guaranteed forecasts. Use one permanent light-leaning theme; no dark mode, theme switcher or system-theme logic. Product behavior is governed by the accompanying frontend product specification.

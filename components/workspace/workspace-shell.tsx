@@ -66,7 +66,7 @@ function WorkspaceNav({ mobile = false, onClose }: { mobile?: boolean; onClose?:
   return (
     <div className="flex h-full flex-col">
       <div className="flex items-center justify-between border-b border-mist px-4 py-3">
-        <Link href="/" className="flex items-center gap-2 text-[15px] text-petrol" aria-label="Buildcashline home" onClick={onClose}>
+        <Link href="/" className="flex items-center gap-2 text-[15px] text-petrol" aria-label="BuildCashline home" onClick={onClose}>
           <Mark className="h-6 w-6" />
           <Wordmark className="text-[15px] leading-none" />
         </Link>

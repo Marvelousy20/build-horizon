@@ -19,7 +19,7 @@ export function Wordmark({ className = "text-[18px] leading-none" }: { className
   return (
     <span className={`tracking-tight ${className}`}>
       <span className="font-medium">Build</span>
-      <span className="font-display text-[1.12em] italic">cashline</span>
+      <span className="font-display text-[1.12em] italic">Cashline</span>
     </span>
   );
 }

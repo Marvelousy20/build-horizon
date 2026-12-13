@@ -1,7 +1,7 @@
-# Buildcashline — Frontend product implementation brief
+# BuildCashline — Frontend product implementation brief
 
 ## Mission and scope
-Act as a senior frontend engineer and financial product designer. Build a polished frontend for an AI construction cost-to-complete platform. Buildcashline is a configurable working name, not a verified trademark. The supplied executive summary is the product authority. This is not a quotation checker, bookkeeping tool, generic project manager or construction agency. It helps developers decide how much funding remains necessary, when cash may run short and what recovery actions could change that outcome.
+Act as a senior frontend engineer and financial product designer. Build a polished frontend for an AI construction cost-to-complete platform. BuildCashline is a configurable working name, not a verified trademark. The supplied executive summary is the product authority. This is not a quotation checker, bookkeeping tool, generic project manager or construction agency. It helps developers decide how much funding remains necessary, when cash may run short and what recovery actions could change that outcome.
 
 Deliver the public marketing website and a navigable application frontend. Do not build a backend, database, authentication service, AI integration, payment integration, OCR service or document-processing engine. Do not claim these services work. Use typed interfaces and clean integration boundaries for later implementation. No dummy text, fake customer data, fabricated results, testimonials, logos, statistics or contact details. Empty states must explain the actual next action. A clearly labelled, user-operated calculator may calculate real results from user-entered assumptions; never present those as AI forecasts.
 

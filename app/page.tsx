@@ -10,7 +10,7 @@ import { ButtonLink } from "@/components/ui/button";
 import { imageDisclosure } from "@/lib/content/site";
 
 export const metadata: Metadata = {
-  title: { absolute: "Know what it will take to finish — Buildcashline" },
+  title: { absolute: "Know what it will take to finish — BuildCashline" },
   description:
     "Bring your construction budgets, invoices, payments and progress records together to understand your remaining funding needs, anticipate cash shortfalls and compare recovery options.",
   alternates: { canonical: "/" },
